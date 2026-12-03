@@ -5,13 +5,11 @@
  * Deskripsi     : Aplikasi pencatatan keuangan harian berbasis terminal dengan
  *                 menerapkan materi Praktikum Dasar Pemrograman Modul 1-15.
  */
-
 #include <stdio.h>
 #include <stdlib.h>
 #include <string.h>
 #include <ctype.h>
 
-/* (Modul 2, 8, 9, 12) */
 #define MAX_TRANSAKSI 100
 #define MAX_HARI 31
 #define MAX_KATEGORI 4
@@ -19,27 +17,23 @@
 #define PANJANG_KET 100
 #define NAMA_FILE "data_keuangan.txt"
 
-/* Representasi Record Transaksi (Modul 12 & 15) */
 typedef struct
 {
-    int hari;   /* 1 - 31 */
-    int bulan;  /* 1 - 12 */
-    int tahun;  /* 2000 - 2100 */
+    int hari;   
+    int bulan;  
+    int tahun;  
 } Tanggal;
 
 typedef struct
 {
     char kode[16];
-    Tanggal tanggal;    /* Nested struct menggantikan int hari */
-    int jenis;          /* 1 = Pemasukan, 2 = Pengeluaran */
+    Tanggal tanggal;    
+    int jenis;          
     int kategori;
     char keterangan[64];
     double nominal;
 } Transaksi;
 
-/* ========================================================================== */
-/* PROTOTYPE FUNGSI HELPER INPUT                                              */
-/* ========================================================================== */
 void bersihkan_sisa_input(void);
 
 int baca_baris(char teks[], int kapasitas);
@@ -49,18 +43,12 @@ double baca_bilangan_positif(const char prompt[]);
 const char *nama_kategori(int jenis, int kategori); 
 void format_rupiah(double nilai, char hasil[], int kapasitas);
 
-/* ========================================================================== */
-/* PROTOTYPE FUNGSI FITUR UTAMA                                               */
-/* ========================================================================== */
-
-/* Tahap 1: CRUD Dasar & Pointer ke Struct (Modul 5, 10, 11, 12, 15) */
 int cari_indeks_kode(const Transaksi daftar[], int jumlah, const char kode_target[]);
 void tambah_transaksi(Transaksi daftar[], int *jumlah);
 void tampilkan_semua_transaksi(const Transaksi daftar[], int jumlah);
 int perbarui_nominal(Transaksi daftar[], int jumlah, const char kode_target[], double nominal_baru);
 int hapus_transaksi(Transaksi daftar[], int *jumlah, const char kode_target[]);
 
-/* Tahap 2: Rekursi & Statistik Pointer Output (Modul 3, 4, 7, 11) */
 double hitung_total_jenis_rekursif(const Transaksi daftar[], int jumlah, int jenis_target);
 void hitung_ringkasan_keuangan(
     const Transaksi daftar[],
@@ -71,10 +59,8 @@ void hitung_ringkasan_keuangan(
     int *indeks_keluar_terbesar
 );
 
-/* Tahap 3: Array 2D & Nested Loop (Modul 6, 8, 9) */
 void tampilkan_matriks_pengeluaran(const Transaksi daftar[], int jumlah);
 
-/* Tahap 4: Searching & Sorting (Modul 10, 13, 14) */
 void cari_transaksi_keterangan(
     const Transaksi daftar[],
     int jumlah,
@@ -90,16 +76,12 @@ void urutkan_dan_tampilkan_transaksi(
 );
 int binary_search_kode(const Transaksi daftar[], int jumlah, const char kode_target[]);
 
-/* Tahap 5: Operasi File (Modul 14) */
 int simpan_ke_file(const Transaksi daftar[], int jumlah, const char nama_file[]);
 int muat_dari_file(Transaksi daftar[], int *jumlah, int kapasitas, const char nama_file[]);
 
-/* Tahap 6: Tanggal*/
 int tanggal_valid(Tanggal t);
 Tanggal baca_tanggal_valid(void);
-/* ========================================================================== */
-/* FUNGSI UTAMA (MAIN)                                                        */
-/* ========================================================================== */
+
 int main(void)
 {
     Transaksi daftar[MAX_TRANSAKSI];
@@ -136,7 +118,7 @@ int main(void)
 
             case 2:
                 tampilkan_semua_transaksi(daftar, jumlah_transaksi);
-                break;   /* <-- Pastikan break; ini ada! */
+                break;   
 
             case 3:
             {
@@ -332,9 +314,7 @@ Tanggal baca_tanggal_valid(void)
     }
 }
 
-/* ========================================================================== */
-/* IMPLEMENTASI HELPER INPUT (Sudah Disediakan)                               */
-/* ========================================================================== */
+
 void bersihkan_sisa_input(void)
 {
     int karakter;
@@ -466,7 +446,6 @@ void format_rupiah(double nilai, char hasil[], int kapasitas)
         nilai = -nilai;
     }
 
-    /* Pisahkan bagian bulat dan 2 digit desimal (sen) */
     bulat = (long long)(nilai + 0.005);
     sen = (int)(((nilai - (double)bulat) * 100.0) + 0.5);
     if (sen < 0)
@@ -479,7 +458,6 @@ void format_rupiah(double nilai, char hasil[], int kapasitas)
         sen -= 100;
     }
 
-    /* Susun digit dari belakang ke depan dengan titik setiap 3 angka */
     if (bulat == 0)
     {
         sementara[pos++] = '0';
@@ -503,7 +481,6 @@ void format_rupiah(double nilai, char hasil[], int kapasitas)
         sementara[pos++] = '-';
     }
 
-    /* Balikkan urutan karakter ke string hasil (Modul 10) */
     panjang = pos;
     if (panjang + 4 >= kapasitas)
     {
@@ -517,12 +494,11 @@ void format_rupiah(double nilai, char hasil[], int kapasitas)
     }
     hasil[panjang] = '\0';
 
-    /* Jika ingin tanpa desimal (,00), cukup hapus 3 baris snprintf di bawah ini */
     snprintf(hasil + panjang, kapasitas - panjang, ",%02d", sen);
 }
 
 /* ========================================================================== */
-/* IMPLEMENTASI FITUR MANDIRI (Kerjakan Bertahap dari Tahap 1 s.d. Tahap 5)   */
+/* IMPLEMENTASI FITUR                                                         */
 /* ========================================================================== */
 //Tahap 1
 int cari_indeks_kode(const Transaksi daftar[], int jumlah, const char kode_target[])
@@ -532,10 +508,10 @@ int cari_indeks_kode(const Transaksi daftar[], int jumlah, const char kode_targe
     {
         if (strcmp(daftar[i].kode, kode_target) == 0)
         {
-            return i; /* Mengembalikan indeks jika kode ditemukan */
+            return i; 
         }
     }
-    return -1; /* Tidak ditemukan */
+    return -1; 
 }
 //Fitur Pertama
 void tambah_transaksi(Transaksi daftar[], int *jumlah)
@@ -556,7 +532,6 @@ void tambah_transaksi(Transaksi daftar[], int *jumlah)
 
     printf("\n--- TAMBAH TRANSAKSI BARU ---\n");
 
-    /* 1. Input & validasi kode unik (Modul 10 & 12) */
     do
     {
         duplikat = 0;
@@ -574,13 +549,11 @@ void tambah_transaksi(Transaksi daftar[], int *jumlah)
     }
     while (duplikat);
 
-   /* 2. Input atribut numerik dengan rentang tervalidasi (Modul 4, 5, 7) */
     baru.tanggal = baru.tanggal = baca_tanggal_valid();
     baru.jenis = baca_bilangan_dalam_rentang("Jenis (1 = Pemasukan, 2 = Pengeluaran): ", 1, 2);
 
     if (baru.jenis == 1)
     {
-        /* Jalur khusus Pemasukan (1 = Utama, 2 = Sekunder) */
         baru.kategori = baca_bilangan_dalam_rentang(
             "Kategori Pemasukan (1 = Utama, 2 = Sekunder): ",
             1, 2
@@ -588,14 +561,12 @@ void tambah_transaksi(Transaksi daftar[], int *jumlah)
     }
     else
     {
-        /* Jalur khusus Pengeluaran (1 = Makan, 2 = Transport, 3 = Tagihan, 4 = Lainnya) */
         baru.kategori = baca_bilangan_dalam_rentang(
             "Kategori Pengeluaran (1 = Makan, 2 = Transport, 3 = Tagihan, 4 = Lainnya): ",
             1, MAX_KATEGORI
         );
     }
 
-    /* 3. Input keterangan berspasi (Modul 10) */
     do
     {
         printf("Keterangan transaksi: ");
@@ -606,10 +577,8 @@ void tambah_transaksi(Transaksi daftar[], int *jumlah)
     }
     while (hanya_whitespace(baru.keterangan));
 
-    /* 4. Input nominal positif (Modul 2 & 5) */
     baru.nominal = baca_bilangan_positif("Nominal (Rp): ");
 
-    /* 5. Simpan record ke array dan perbarui jumlah data (Modul 8, 11, 12) */
     daftar[*jumlah] = baru;
     (*jumlah)++;
 
@@ -680,10 +649,9 @@ int perbarui_nominal(Transaksi daftar[], int jumlah, const char kode_target[], d
     indeks = cari_indeks_kode(daftar, jumlah, kode_target);
     if (indeks == -1)
     {
-        return 0; /* Kode tidak ditemukan */
+        return 0; 
     }
 
-    /* Mengubah member struct melalui pointer dan operator -> (Modul 11 & 12) */
     ptr = &daftar[indeks];
     ptr->nominal = nominal_baru;
 
@@ -704,10 +672,9 @@ int hapus_transaksi(Transaksi daftar[], int *jumlah, const char kode_target[])
     indeks = cari_indeks_kode(daftar, *jumlah, kode_target);
     if (indeks == -1)
     {
-        return 0; /* Kode tidak ditemukan bali ke fungsi void*/
+        return 0; 
     }
 
-    /* Menggeser elemen setelah indeks target satu langkah ke kiri (Modul 8) */
     for (i = indeks; i < (*jumlah) - 1; i++)
     {
         daftar[i] = daftar[i + 1];
@@ -721,19 +688,16 @@ double hitung_total_jenis_rekursif(const Transaksi daftar[], int jumlah, int jen
 {
     double kontribusi_sekarang = 0.0;
 
-    /* Base case: berhenti jika tidak ada elemen lagi yang diperiksa (Modul 7) */
     if ((daftar == NULL) || (jumlah <= 0))
     {
         return 0.0;
     }
 
-    /* Periksa elemen terakhir pada indeks (jumlah - 1) */
     if (daftar[jumlah - 1].jenis == jenis_target)
     {
         kontribusi_sekarang = daftar[jumlah - 1].nominal;
     }
 
-    /* Recursive case: jumlahkan dengan sisa elemen (jumlah - 1) */
     return kontribusi_sekarang + hitung_total_jenis_rekursif(daftar, jumlah - 1, jenis_target);
 }
 
@@ -749,7 +713,6 @@ void hitung_ringkasan_keuangan(
     int i;
     double nominal_terbesar = -1.0;
 
-    /* Pemeriksaan pointer output terhadap NULL sebelum dereference (Modul 11) */
     if ((total_masuk == NULL) || (total_keluar == NULL) ||
         (saldo_akhir == NULL) || (indeks_keluar_terbesar == NULL))
     {
@@ -765,12 +728,10 @@ void hitung_ringkasan_keuangan(
         return;
     }
 
-    /* Hitung total pemasukan (jenis 1) & pengeluaran (jenis 2) secara rekursif */
     *total_masuk = hitung_total_jenis_rekursif(daftar, jumlah, 1);
     *total_keluar = hitung_total_jenis_rekursif(daftar, jumlah, 2);
     *saldo_akhir = (*total_masuk) - (*total_keluar);
 
-    /* Cari indeks transaksi pengeluaran dengan nominal terbesar (Modul 8 & 11) */
     *indeks_keluar_terbesar = -1;
     for (i = 0; i < jumlah; i++)
     {
@@ -797,7 +758,6 @@ void tampilkan_matriks_pengeluaran(const Transaksi daftar[], int jumlah)
         return;
     }
 
-    /* 1. Isi matriks 2D hanya dari transaksi Pengeluaran (jenis == 2) */
     for (i = 0; i < jumlah; i++)
     {
         if (daftar[i].jenis == 2)
@@ -820,7 +780,6 @@ void tampilkan_matriks_pengeluaran(const Transaksi daftar[], int jumlah)
         return;
     }
 
-    /* 2. Cetak header tabel matriks 2D */
     printf("\n========================================================================================================\n");
     printf("                           REKAP PENGELUARAN MATRIKS (HARI x KATEGORI)                                  \n");
     printf("========================================================================================================\n");
@@ -828,18 +787,16 @@ void tampilkan_matriks_pengeluaran(const Transaksi daftar[], int jumlah)
            "Hari", "Makan/Minum", "Transport", "Tagihan", "Lainnya", "Total Harian");
     printf("--------------------------------------------------------------------------------------------------------\n");
 
-    /* 3. Nested loop: baris = hari (0..30), kolom = kategori (0..3) (Modul 6 & 9) */
     for (h = 0; h < MAX_HARI; h++)
     {
-        double total_baris = 0.0; /* Accumulator per baris direset setiap hari */
+        double total_baris = 0.0; 
 
-        /* Hitung total baris dulu untuk mengecek apakah hari ke-(h+1) ada pengeluaran */
         for (k = 0; k < MAX_KATEGORI; k++)
         {
             total_baris += matriks[h][k];
         }
 
-        /* Tampilkan hanya hari yang memiliki pengeluaran agar tabel ringkas */
+
         if (total_baris > 0.0)
         {
             printf("Hari %-3d ", h + 1);
@@ -859,7 +816,6 @@ void tampilkan_matriks_pengeluaran(const Transaksi daftar[], int jumlah)
         }
     }
 
-    /* 4. Cetak baris total per kolom (per kategori) dan total keseluruhan */
     printf("--------------------------------------------------------------------------------------------------------\n");
     printf("%-8s ", "Total");
     for (k = 0; k < MAX_KATEGORI; k++)
@@ -872,7 +828,6 @@ void tampilkan_matriks_pengeluaran(const Transaksi daftar[], int jumlah)
     printf("========================================================================================================\n");
 }
 //Tahap 4
-/* Helper lokal untuk mengubah salinan string menjadi huruf kecil semua (Modul 10) */
 static void ke_huruf_kecil(const char sumber[], char tujuan[], int kapasitas)
 {
     int i;
@@ -912,7 +867,6 @@ void cari_transaksi_keterangan(
     printf("\n--- HASIL PENCARIAN KATA KUNCI: \"%s\" ---\n", kata_kunci);
     for (i = 0; i < jumlah; i++)
     {
-        /* Lewati data jika tidak sesuai filter (1=Masuk, 2=Keluar, 3=Campuran) */
         if ((filter_jenis != 3) && (daftar[i].jenis != filter_jenis))
         {
             continue;
@@ -963,7 +917,6 @@ void urutkan_dan_tampilkan_transaksi(
         return;
     }
 
-    /* 1. Salin elemen yang sesuai kategori jenis ke array sementara (Modul 8 & 12) */
     for (i = 0; i < jumlah; i++)
     {
         if ((filter_jenis == 3) || (daftar[i].jenis == filter_jenis))
@@ -979,7 +932,6 @@ void urutkan_dan_tampilkan_transaksi(
         return;
     }
 
-    /* 2. Urutkan array hasil_filter dengan Bubble Sort (Naik / Turun) (Modul 14) */
     for (i = 0; i < jumlah_terfilter - 1; i++)
     {
         for (j = 0; j < jumlah_terfilter - i - 1; j++)
@@ -988,7 +940,7 @@ void urutkan_dan_tampilkan_transaksi(
 
             if (menurun)
             {
-                /* Turun (Descending): besar ke kecil */
+
                 if (hasil_filter[j].nominal < hasil_filter[j + 1].nominal)
                 {
                     perlu_tukar = 1;
@@ -996,7 +948,6 @@ void urutkan_dan_tampilkan_transaksi(
             }
             else
             {
-                /* Naik (Ascending): kecil ke besar */
                 if (hasil_filter[j].nominal > hasil_filter[j + 1].nominal)
                 {
                     perlu_tukar = 1;
@@ -1012,7 +963,6 @@ void urutkan_dan_tampilkan_transaksi(
         }
     }
 
-    /* 3. Tampilkan hasil pengurutan memakai fungsi tampilan tabel yang sudah ada */
     printf("\n--- HASIL PENGURUTAN (%s - %s) ---",
            (filter_jenis == 1) ? "PEMASUKAN" : (filter_jenis == 2 ? "PENGELUARAN" : "CAMPURAN"),
            menurun ? "TURUN / DESCENDING" : "NAIK / ASCENDING");
@@ -1029,7 +979,6 @@ int binary_search_kode(const Transaksi daftar[], int jumlah, const char kode_tar
         return -1;
     }
 
-    /* Binary Search (syarat: array daftar sudah terurut menaik berdasarkan kode) (Modul 14) */
     while (kiri <= kanan)
     {
         int tengah = kiri + (kanan - kiri) / 2;
@@ -1041,11 +990,11 @@ int binary_search_kode(const Transaksi daftar[], int jumlah, const char kode_tar
         }
         else if (hasil_banding < 0)
         {
-            kiri = tengah + 1; /* Cari di bagian kanan */
+            kiri = tengah + 1; 
         }
         else
         {
-            kanan = tengah - 1; /* Cari di bagian kiri */
+            kanan = tengah - 1; 
         }
     }
 
@@ -1062,11 +1011,10 @@ int simpan_ke_file(const Transaksi daftar[], int jumlah, const char nama_file[])
         return 0;
     }
 
-    /* Buka file dalam mode tulis teks ("w") (Modul 14/15) */
     fp = fopen(nama_file, "w");
     if (fp == NULL)
     {
-        return 0; /* Gagal membuka/membuat file */
+        return 0; 
     }
 
     for (i = 0; i < jumlah; i++)
@@ -1097,25 +1045,22 @@ int muat_dari_file(Transaksi daftar[], int *jumlah, int kapasitas, const char na
         return 0;
     }
 
-    /* Buka file dalam mode baca teks ("r") */
     fp = fopen(nama_file, "r");
     if (fp == NULL)
     {
-        return 0; /* File belum ada atau gagal dibuka */
+        return 0; 
     }
 
     while ((fgets(baris, sizeof(baris), fp) != NULL) && (jumlah_dimuat < kapasitas))
     {
         Transaksi temp;
 
-        /* Hapus karakter newline (\r atau \n) di akhir baris */
         baris[strcspn(baris, "\r\n")] = '\0';
         if (baris[0] == '\0')
         {
-            continue; /* Lewati baris kosong */
+            continue; 
         }
 
-        /* Parsing 6 atribut dipisah titik koma (;) memakai scanset %[^;] */
         if (sscanf(baris, "%15[^;];%d/%d/%d;%d;%d;%63[^;];%lf",
            temp.kode,
            &temp.tanggal.hari,
