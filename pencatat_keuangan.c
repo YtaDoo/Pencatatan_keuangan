@@ -11,7 +11,7 @@
 #include <string.h>
 #include <ctype.h>
 
-/* Konstanta Kapasitas & Batasan (Modul 2, 8, 9, 12) */
+/* (Modul 2, 8, 9, 12) */
 #define MAX_TRANSAKSI 100
 #define MAX_HARI 31
 #define MAX_KATEGORI 4
@@ -38,7 +38,7 @@ typedef struct
 } Transaksi;
 
 /* ========================================================================== */
-/* PROTOTYPE FUNGSI HELPER INPUT AMAN (Sudah Disediakan)                      */
+/* PROTOTYPE FUNGSI HELPER INPUT                                              */
 /* ========================================================================== */
 void bersihkan_sisa_input(void);
 
