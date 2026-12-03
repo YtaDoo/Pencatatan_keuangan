@@ -1,0 +1,7 @@
+No;Kode;Tanggal;Jenis;Kategori;Keterangan;Nominal
+1;TRX01;03/12/2026;Pemasukan;Utama;"Gaji Pokok";1500000.00
+2;TRX02;03/12/2026;Pengeluaran;Makan/Minum;"Makan Siang";15000.00
+
+;;;;;Total Pemasukan;1500000.00
+;;;;;Total Pengeluaran;15000.00
+;;;;;Saldo Akhir;1485000.00
